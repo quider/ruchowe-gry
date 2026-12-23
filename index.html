@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="pl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><link rel="icon" href="data:,"><title>Ruchowe gry</title>
+<style>
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;height:100vh;background:#2B2118;display:grid;place-items:center;overflow:hidden;font-family:"Arial Rounded MT Bold",ui-rounded,"Trebuchet MS",sans-serif;color:#2B2118}
+canvas{display:block}video{position:fixed;width:2px;height:2px;opacity:0;pointer-events:none}
+#setup{position:fixed;inset:0;background:#DDA863;display:grid;place-items:center;padding:24px;overflow:auto}
+#setup>div{background:#FFF6E3;border-radius:28px;padding:40px 44px;max-width:620px;border:7px solid #C8442F}
+h1{margin:0 0 18px;font-size:44px;line-height:1.05}li{margin:8px 0}p,li{font:500 17px/1.45 -apple-system,system-ui,sans-serif}ul{padding-left:20px;margin:0 0 24px}
+button{font:inherit;font-size:24px;padding:14px 30px;border:0;border-radius:16px;background:#C8442F;color:#fff;cursor:pointer}button:hover{background:#A93522}button:focus-visible{outline:4px solid #2F6FDE;outline-offset:3px}button:disabled{opacity:.5;cursor:default}
+#status{min-height:1.5em;margin:16px 0 0}.err{color:#B0271B;font-weight:700}
+#camrow{position:fixed;left:8px;bottom:4px;opacity:0;transition:opacity .2s;font:13px system-ui;color:#fff;background:#2B2118;padding:6px 10px;border-radius:8px}#camrow:hover,#camrow:focus-within{opacity:1}
+</style></head><body>
+<canvas id="c"></canvas><video id="v" playsinline muted></video>
+<label id="camrow" hidden>Kamera: <select id="cam"></select></label>
+<div id="setup"><div><h1>Ruszamy się!</h1><ul>
+<li>Postaw laptop na wysokości stołu, ekran lekko pochylony. Stańcie 2,5–3,5 m od niego, tak żeby było widać całe sylwetki.</li>
+<li>Zróbcie miejsce: bez dywaników, krawędzi stołu i lamp w zasięgu rąk.</li>
+<li>Wyłącz Center Stage (W centrum uwagi) w menu wideo na pasku macOS, bo przesuwa kadr i psuje wykrywanie skoków.</li>
+<li>Obraz z kamery jest przetwarzany tylko na tym komputerze.</li></ul>
+<button id="start">Włącz kamerę</button><p id="status" role="status"></p></div></div>
+<script type="module" src="js/main.js"></script></body></html>
